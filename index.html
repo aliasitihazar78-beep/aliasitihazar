@@ -16,6 +16,35 @@
             --white: #ffffff;
         }
 
+        /* Animasi Keyframes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -28,6 +57,7 @@
             color: var(--text-color);
             line-height: 1.6;
             padding: 20px;
+            overflow-x: hidden;
         }
 
         .container {
@@ -39,6 +69,7 @@
             box-shadow: 0 10px 30px rgba(255, 133, 162, 0.2);
             display: flex;
             flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out;
         }
 
         /* Sidebar Style */
@@ -48,6 +79,7 @@
             background: var(--primary-pink);
             color: var(--white);
             padding: 40px 30px;
+            animation: slideInLeft 0.8s ease-out;
         }
 
         .profile-container {
@@ -65,6 +97,11 @@
             object-fit: cover;
             display: block;
             box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: rotate(5deg) scale(1.1);
         }
 
         .sidebar h1 {
@@ -100,6 +137,11 @@
             flex-direction: column;
             margin-bottom: 12px;
             font-size: 0.9rem;
+            transition: transform 0.2s ease;
+        }
+
+        .info-item:hover {
+            transform: translateX(5px);
         }
 
         .info-item span.label {
@@ -118,7 +160,15 @@
 
         section {
             margin-bottom: 35px;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
         }
+
+        section:nth-child(1) { animation-delay: 0.2s; }
+        section:nth-child(2) { animation-delay: 0.4s; }
+        section:nth-child(3) { animation-delay: 0.6s; }
+        section:nth-child(4) { animation-delay: 0.8s; }
+        section:nth-child(5) { animation-delay: 1s; }
 
         h2 {
             color: var(--dark-pink);
@@ -147,6 +197,11 @@
             padding-left: 20px;
             border-left: 2px solid var(--soft-pink);
             margin-bottom: 15px;
+            transition: border-color 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            border-left-color: var(--dark-pink);
         }
 
         .timeline-item::before {
@@ -158,6 +213,12 @@
             height: 12px;
             background: var(--primary-pink);
             border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-item:hover::before {
+            transform: scale(1.5);
+            background: var(--dark-pink);
         }
 
         .timeline-date {
@@ -175,22 +236,32 @@
             display: inline-block;
             background: var(--light-pink);
             color: var(--dark-pink);
-            padding: 5px 15px;
+            padding: 8px 18px;
             border-radius: 20px;
             font-weight: 600;
             font-size: 0.9rem;
             margin: 5px;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .skill-tag:hover {
+            background: var(--dark-pink);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(201, 24, 74, 0.2);
         }
 
         .social-link {
             color: white;
             text-decoration: none;
-            transition: opacity 0.3s;
+            transition: all 0.3s;
+            display: inline-block;
         }
 
         .social-link:hover {
-            text-decoration: underline;
-            opacity: 0.8;
+            transform: scale(1.05);
+            text-shadow: 0 0 8px rgba(255,255,255,0.5);
         }
 
         @media (max-width: 768px) {
@@ -199,6 +270,9 @@
             }
             .sidebar, .main-content {
                 width: 100%;
+            }
+            .sidebar {
+                animation: fadeInUp 0.8s ease-out;
             }
         }
     </style>
@@ -209,8 +283,7 @@
         <!-- Sidebar Kiri -->
         <aside class="sidebar">
             <div class="profile-container">
-                <!-- Foto Placeholder: Ganti URL src dengan foto asli Alia nanti -->
-                <img src="WhatsApp Image 2026-02-05 at 03.09.12.jpeg" alt="Foto Alia Siti Hazar" class="profile-img">
+                <img src="WhatsApp Image 2026-02-05 at 15.09.12.jpeg" alt="Foto Alia Siti Hazar" class="profile-img">
                 <h1>Alia Siti Hazar</h1>
                 <p class="subtitle">Siswa SMA Karya Pembangunan</p>
             </div>
