@@ -4,45 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CV Alia Siti Hazar</title>
-    <!-- Import Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-pink: #ff85a2;
-            --soft-pink: #fbb1bd;
-            --light-pink: #ffe5ec;
-            --dark-pink: #c9184a;
-            --text-color: #4a4a4a;
-            --white: #ffffff;
-        }
-
-        /* Animasi Keyframes */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes slideInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
+            --pink-light: #fff0f3;
+            --pink-medium: #ffb7c5;
+            --pink-dark: #ff4d6d;
+            --text-color: #4a4e69;
         }
 
         * {
@@ -52,326 +21,346 @@
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--light-pink);
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--pink-light);
             color: var(--text-color);
             line-height: 1.6;
-            padding: 20px;
             overflow-x: hidden;
+            padding: 20px;
         }
 
+        /* Container Utama */
         .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: var(--white);
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(255, 133, 162, 0.2);
+            max-width: 850px;
+            margin: 80px auto 40px;
+            background: white;
+            border-radius: 40px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 40px rgba(255, 77, 109, 0.15);
+            position: relative;
+            border: 8px solid #ffffff;
+        }
+
+        /* Animasi Pita Bergerak Kanan Kiri */
+        .ribbon-container {
+            position: absolute;
+            top: -30px;
+            left: 0;
+            right: 0;
             display: flex;
-            flex-wrap: wrap;
-            animation: fadeInUp 0.8s ease-out;
+            justify-content: center;
+            z-index: 20;
         }
 
-        /* Sidebar Style */
-        .sidebar {
-            flex: 1;
-            min-width: 300px;
-            background: var(--primary-pink);
-            color: var(--white);
-            padding: 40px 30px;
-            animation: slideInLeft 0.8s ease-out;
+        .moving-ribbon {
+            background: var(--pink-dark);
+            color: white;
+            padding: 12px 60px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+            position: relative;
+            animation: moveSideToSide 4s ease-in-out infinite;
+            white-space: nowrap;
         }
 
-        .profile-container {
+        @keyframes moveSideToSide {
+            0% { transform: translateX(-50px); }
+            50% { transform: translateX(50px); }
+            100% { transform: translateX(-50px); }
+        }
+
+        .moving-ribbon:before, .moving-ribbon:after {
+            content: '';
+            position: absolute;
+            border: 28px solid transparent;
+            top: 12px;
+            z-index: -1;
+        }
+
+        .moving-ribbon:before {
+            border-left-color: #c9184a;
+            left: -40px;
+        }
+
+        .moving-ribbon:after {
+            border-right-color: #c9184a;
+            right: -40px;
+        }
+
+        /* Bagian Profil */
+        .header {
             text-align: center;
-            margin-bottom: 25px;
+            margin-bottom: 40px;
+        }
+
+        .profile-wrapper {
+            position: relative;
+            display: inline-block;
         }
 
         .profile-img {
-            width: 160px;
-            height: 160px;
-            background-color: var(--soft-pink);
+            width: 200px;
+            height: 200px;
             border-radius: 50%;
-            margin: 0 auto 15px;
-            border: 5px solid var(--white);
+            border: 10px solid var(--pink-medium);
             object-fit: cover;
-            display: block;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
+            margin-bottom: 15px;
+            transition: all 0.5s ease;
         }
 
         .profile-img:hover {
-            transform: rotate(5deg) scale(1.1);
+            transform: scale(1.1) rotate(3deg);
+            border-color: var(--pink-dark);
         }
 
-        .sidebar h1 {
-            text-align: center;
-            font-size: 1.8rem;
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--pink-dark);
+            font-size: 2.8rem;
             margin-bottom: 5px;
-            font-weight: 700;
         }
 
-        .sidebar p.subtitle {
-            text-align: center;
-            font-size: 0.9rem;
-            opacity: 0.9;
-            margin-bottom: 30px;
-        }
-
-        .info-section {
-            margin-bottom: 25px;
-        }
-
-        .info-title {
+        .school-tag {
             font-weight: 600;
-            text-transform: uppercase;
-            font-size: 0.85rem;
-            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
-            margin-bottom: 10px;
-            padding-bottom: 5px;
+            color: #888;
             letter-spacing: 1px;
         }
 
-        .info-item {
-            display: flex;
-            flex-direction: column;
-            margin-bottom: 12px;
-            font-size: 0.9rem;
-            transition: transform 0.2s ease;
+        /* Tata Letak Konten */
+        .cv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 40px;
         }
 
-        .info-item:hover {
-            transform: translateX(5px);
-        }
-
-        .info-item span.label {
-            font-weight: 600;
-            font-size: 0.75rem;
-            opacity: 0.8;
-        }
-
-        /* Main Content Style */
-        .main-content {
-            flex: 2;
-            min-width: 350px;
-            padding: 40px;
-            background: var(--white);
+        @media (max-width: 768px) {
+            .cv-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         section {
             margin-bottom: 35px;
-            opacity: 0;
-            animation: fadeInUp 0.6s ease-out forwards;
         }
 
-        section:nth-child(1) { animation-delay: 0.2s; }
-        section:nth-child(2) { animation-delay: 0.4s; }
-        section:nth-child(3) { animation-delay: 0.6s; }
-        section:nth-child(4) { animation-delay: 0.8s; }
-        section:nth-child(5) { animation-delay: 1s; }
-
-        h2 {
-            color: var(--dark-pink);
+        .section-title {
+            color: var(--pink-dark);
+            font-family: 'Playfair Display', serif;
             font-size: 1.5rem;
+            border-bottom: 3px double var(--pink-medium);
+            padding-bottom: 8px;
             margin-bottom: 15px;
             display: flex;
             align-items: center;
+            gap: 10px;
         }
 
-        h2::after {
-            content: '';
-            flex: 1;
-            height: 2px;
-            background: var(--light-pink);
-            margin-left: 15px;
+        /* Detail List */
+        .info-card {
+            background: #fffafa;
+            padding: 15px;
+            border-radius: 15px;
+            border-left: 5px solid var(--pink-medium);
+            margin-bottom: 10px;
         }
 
-        .about-text {
-            font-size: 0.95rem;
-            color: #555;
-            text-align: justify;
+        .info-card b {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--pink-dark);
+            text-transform: uppercase;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 20px;
         }
 
         .timeline-item {
             position: relative;
-            padding-left: 20px;
-            border-left: 2px solid var(--soft-pink);
-            margin-bottom: 15px;
-            transition: border-color 0.3s ease;
-        }
-
-        .timeline-item:hover {
-            border-left-color: var(--dark-pink);
+            padding-bottom: 20px;
+            border-left: 2px dashed var(--pink-medium);
+            padding-left: 25px;
         }
 
         .timeline-item::before {
-            content: '';
+            content: '🎀';
             position: absolute;
-            left: -7px;
-            top: 5px;
-            width: 12px;
-            height: 12px;
-            background: var(--primary-pink);
-            border-radius: 50%;
-            transition: transform 0.3s ease;
+            left: -12px;
+            top: 0;
+            background: white;
+            font-size: 1.2rem;
         }
 
-        .timeline-item:hover::before {
-            transform: scale(1.5);
-            background: var(--dark-pink);
+        .year-bubble {
+            background: var(--pink-medium);
+            color: white;
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: bold;
         }
 
-        .timeline-date {
-            font-weight: 700;
-            color: var(--dark-pink);
-            font-size: 0.85rem;
-        }
-
-        .timeline-title {
-            font-weight: 600;
-            font-size: 1rem;
-        }
-
-        .skill-tag {
+        /* Badge/Tags */
+        .badge {
             display: inline-block;
-            background: var(--light-pink);
-            color: var(--dark-pink);
-            padding: 8px 18px;
-            border-radius: 20px;
-            font-weight: 600;
+            background: var(--pink-dark);
+            color: white;
+            padding: 6px 18px;
+            border-radius: 25px;
             font-size: 0.9rem;
             margin: 5px;
-            transition: all 0.3s ease;
-            cursor: default;
+            box-shadow: 0 4px 8px rgba(255, 77, 109, 0.2);
         }
 
-        .skill-tag:hover {
-            background: var(--dark-pink);
-            color: var(--white);
-            transform: translateY(-3px);
-            box-shadow: 0 4px 10px rgba(201, 24, 74, 0.2);
-        }
-
-        .social-link {
-            color: white;
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 20px;
+            background: #fff;
+            border: 2px solid var(--pink-medium);
+            border-radius: 50px;
             text-decoration: none;
-            transition: all 0.3s;
-            display: inline-block;
+            color: var(--text-color);
+            font-weight: bold;
+            transition: 0.3s;
+            margin-top: 10px;
         }
 
-        .social-link:hover {
-            transform: scale(1.05);
-            text-shadow: 0 0 8px rgba(255,255,255,0.5);
+        .social-btn:hover {
+            background: var(--pink-dark);
+            color: white;
+            border-color: var(--pink-dark);
+            transform: translateY(-3px);
         }
 
-        @media (max-width: 768px) {
-            .container {
-                flex-direction: column;
-            }
-            .sidebar, .main-content {
-                width: 100%;
-            }
-            .sidebar {
-                animation: fadeInUp 0.8s ease-out;
-            }
+        /* Ornamen Tambahan */
+        .footer-ribbon {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: var(--pink-medium);
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <!-- Sidebar Kiri -->
-        <aside class="sidebar">
-            <div class="profile-container">
-                <img src="WhatsApp Image 2026-02-05 at 15.09.12.jpeg" alt="Foto Alia Siti Hazar" class="profile-img">
-                <h1>Alia Siti Hazar</h1>
-                <p class="subtitle">Siswa SMA Karya Pembangunan</p>
+        <!-- Pita Bergerak Kanan Kiri -->
+        <div class="ribbon-container">
+            <div class="moving-ribbon">Alia Siti Hazar ✨</div>
+        </div>
+
+        <header class="header">
+            <div class="profile-wrapper">
+                <!-- Gunakan Foto Kamu Di Sini -->
+                <img src="WhatsApp Image 2026-02-05 at 03.09.12.jpeg" alt="Foto Alia Siti Hazar" class="profile-img">
             </div>
+            <h1>Alia Siti Hazar</h1>
+            <p class="school-tag">SISWA SMA KARYA PEMBANGUNAN BALEENDAH</p>
+        </header>
 
-            <div class="info-section">
-                <p class="info-title">Kontak</p>
-                <div class="info-item">
-                    <span class="label">Telepon</span>
-                    <span>088269062504</span>
-                </div>
-                <div class="info-item">
-                    <span class="label">Instagram</span>
-                    <span><a href="https://instagram.com/aliasitihazarr_" class="social-link" target="_blank">@aliasitihazarr_</a></span>
-                </div>
-            </div>
+        <div class="cv-grid">
+            <!-- Sisi Kiri: Profil & Kontak -->
+            <aside>
+                <section>
+                    <h2 class="section-title">Tentang Diri</h2>
+                    <p>Saya seorang siswa yang aktif dan kreatif. Memiliki minat besar di dunia kuliner, senang mengeksplorasi resep baru saat memasak, serta gemar menonton film dan musik sebagai sumber inspirasi.</p>
+                </section>
 
-            <div class="info-section">
-                <p class="info-title">Detail Pribadi</p>
-                <div class="info-item">
-                    <span class="label">Tahun Lahir</span>
-                    <span>17 Januari 2008</span>
-                </div>
-                <div class="info-item">
-                    <span class="label">Alamat</span>
-                    <span>Kp. Babakan, Desa. Rancamanyar, Kec. Baleendah, Kab. Bandung, Prov. Jawa Barat</span>
-                </div>
-            </div>
+                <section>
+                    <h2 class="section-title">Kontak Kami</h2>
+                    <div class="info-card">
+                        <b>📞 Telepon</b>
+                        088269062504
+                    </div>
+                    <div class="info-card">
+                        <b>🎂 Tahun Lahir</b>
+                        17 Januari 2008
+                    </div>
+                    <div class="info-card">
+                        <b>📍 Alamat</b>
+                        Kp. Babakan, Desa. Rancamanyar, Kec. Baleendah, Kab. Bandung, Jawa Barat
+                    </div>
+                </section>
 
-            <div class="info-section">
-                <p class="info-title">Bahasa</p>
-                <div class="info-item">
-                    <span>• Bahasa Indonesia</span>
-                    <span>• Bahasa Sunda</span>
-                </div>
-            </div>
-        </aside>
+                <section>
+                    <h2 class="section-title">Sosial Media</h2>
+                    <a href="https://instagram.com/aliasitihazarr_" class="social-btn" target="_blank">
+                        📸 IG: aliasitihazarr_
+                    </a>
+                </section>
 
-        <!-- Konten Utama Kanan -->
-        <main class="main-content">
-            <section>
-                <h2>Tentang Saya</h2>
-                <p class="about-text">
-                    Saya seorang siswa di SMA Karya Pembangunan Baleendah. Saya adalah pribadi yang ceria dan memiliki minat yang besar dalam bidang kuliner. Di waktu luang, saya sangat menikmati momen memasak, menonton film favorit, serta mendengarkan musik untuk mencari inspirasi.
-                </p>
-            </section>
+                <section>
+                    <h2 class="section-title">Bahasa</h2>
+                    <span class="badge">Bahasa Indonesia</span>
+                    <span class="badge">Bahasa Sunda</span>
+                </section>
+            </aside>
 
-            <section>
-                <h2>Pendidikan</h2>
-                <div class="timeline-item">
-                    <span class="timeline-date">Lulus 2026</span>
-                    <p class="timeline-title">SMA Karya Pembangunan Baleendah</p>
-                </div>
-                <div class="timeline-item">
-                    <span class="timeline-date">Lulus 2023</span>
-                    <p class="timeline-title">Sekolah Menengah Pertama (SMP)</p>
-                </div>
-                <div class="timeline-item">
-                    <span class="timeline-date">Lulus 2020</span>
-                    <p class="timeline-title">Sekolah Dasar (SD)</p>
-                </div>
-            </section>
+            <!-- Sisi Kanan: Pendidikan & Pengalaman -->
+            <main>
+                <section>
+                    <h2 class="section-title">Riwayat Pendidikan</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <span class="year-bubble">2020</span>
+                            <p><b>SD (Sekolah Dasar)</b></p>
+                            <p>Lulus Pendidikan Dasar</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="year-bubble">2023</span>
+                            <p><b>SMP (Sekolah Menengah Pertama)</b></p>
+                            <p>Lulus Pendidikan Menengah Pertama</p>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="year-bubble">2026</span>
+                            <p><b>SMA (Sekolah Menengah Atas)</b></p>
+                            <p><i>SMA Karya Pembangunan Baleendah</i></p>
+                            <p>Target Kelulusan</p>
+                        </div>
+                    </div>
+                </section>
 
-            <section>
-                <h2>Pengalaman Organisasi</h2>
-                <div class="timeline-item">
-                    <span class="timeline-date">Masa SMA (Lulus 2026)</span>
-                    <p class="timeline-title">Anggota OSIS</p>
-                </div>
-                <div class="timeline-item">
-                    <span class="timeline-date">Masa SD (Lulus 2020)</span>
-                    <p class="timeline-title">Anggota Pramuka</p>
-                </div>
-            </section>
+                <section>
+                    <h2 class="section-title">Organisasi</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <p><b>Pramuka (SD)</b></p>
+                            <p>Belajar kemandirian dan kerjasama tim melalui kegiatan kepanduan.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <p><b>OSIS (SMA)</b></p>
+                            <p>Mengasah jiwa kepemimpinan dan manajemen kegiatan di sekolah.</p>
+                        </div>
+                    </div>
+                </section>
 
-            <section>
-                <h2>Keahlian & Hobby</h2>
-                <div>
-                    <span class="skill-tag">Memasak</span>
-                    <span class="skill-tag">Menonton Film</span>
-                    <span class="skill-tag">Mendengarkan Musik</span>
-                </div>
-            </section>
+                <section>
+                    <h2 class="section-title">Keahlian & Hobby</h2>
+                    <p style="margin-bottom: 10px;"><b>Keahlian Utama:</b></p>
+                    <span class="badge">Memasak</span>
+                    
+                    <p style="margin: 15px 0 10px;"><b>Hobby Saya:</b></p>
+                    <div style="display: flex; flex-wrap: wrap;">
+                        <span class="badge" style="background: var(--pink-medium);">🍳 Memasak</span>
+                        <span class="badge" style="background: var(--pink-medium);">🎬 Menonton Film</span>
+                        <span class="badge" style="background: var(--pink-medium);">🎵 Musik</span>
+                    </div>
+                </section>
 
-            <section>
-                <h2>Sertifikat</h2>
-                <p style="font-style: italic; color: #999;">Tidak ada sertifikat saat ini.</p>
-            </section>
-        </main>
+                <section>
+                    <h2 class="section-title">Sertifikat</h2>
+                    <p><i>Saat ini belum ada sertifikat untuk ditampilkan.</i></p>
+                </section>
+            </main>
+        </div>
+
+        <div class="footer-ribbon">
+            Dibuat dengan ❤️ oleh Alia Siti Hazar
+        </div>
     </div>
 
 </body>
